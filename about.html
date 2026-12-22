@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Project purpose, design, technologies, sources and feedback for the World of History interactive encyclopedia."><meta name="author" content="Yerlikuly Yertis"><title>About | World of History</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body data-page="about.html"><header></header><main>
+  <section class="page-heading"><p class="kicker">PROJECT OVERVIEW</p><h1>About the project</h1><p>World of History is a themed educational website developed for the ICT course. It presents historical events, people and geographical context in one connected digital environment.</p></section>
+  <section class="section-block about-grid">
+    <article class="card"><span class="tile-number">01</span><h2>Aim and relevance</h2><p>The aim is to make introductory world-history information easier to explore. Historical facts are often spread across separate books, articles and maps. This project brings a selected timeline, biographies, a map and interactive study tools together.</p></article>
+    <article class="card"><span class="tile-number">02</span><h2>Project authors</h2><p class="author-name"><b>Yerlikuly Yertis</b></p><p>B 045 BBA in Accounting.</p></article>
+    <article class="card"><span class="tile-number">03</span><h2>AI and interactive tools</h2><p>The event agent summarizes the website's historical dataset, compares events by century. The HistoryBot uses keyword matching to find relevant events and people in the local database. These are lightweight AI-style learning demonstrations, not a general-purpose language model.</p></article>
+    <article class="card"><span class="tile-number">04</span><h2>Technologies</h2><p><b>HTML</b> defines the pages and content structure. <b>CSS</b> provides responsive layout and visual styling. <b>JavaScript</b> powers the filters, sortable table, study notes, theme switch, map markers, chatbot and event agent. Browser local storage keeps the user's study progress.</p></article>
+  </section>
+  <section class="section-block"><h2 class="section-title">How the website is organized</h2><div class="process-list"><article><b>Home</b><p>Introduces the topic, explains how to use the encyclopedia and presents AI-generated historical illustrations.</p></article><article><b>Events & AI</b><p>Combines the historical timeline, a data-based agent, search filters and a study table.</p></article><article><b>Figures</b><p>Contains biographies and the multimedia section with manually controlled video and audio playback.</p></article><article><b>Map</b><p>Shows the locations of historical milestones on a world map with country outlines and regional summaries.</p></article><article><b>Chatbot</b><p>The HistoryBot can be opened from every page to look up a person, event or year included in the website's data.</p></article></div></section>
+  <section class="section-block article-block"><h2 class="section-title">Development approach</h2><p>The project was developed as a collection of linked HTML pages sharing one stylesheet, one historical data file and one JavaScript application file. This structure makes the navigation and visual design consistent while allowing each page to focus on a different type of information.</p><p>The historical data is stored in a structured JavaScript array. The Events page reads these records to build the table and filters. The Map page converts each event's longitude and latitude into a position on the SVG map. The Figures page creates profile cards from a separate people dataset.</p><p>Interactive features were tested as part of the user journey: changing the page theme, navigating between sections, filtering and sorting events, entering personal notes, marking events as studied, choosing an agent period, opening the chatbot and selecting map markers.</p><h3>Limitations</h3><p>The event collection is selective rather than exhaustive. Some dates, especially for ancient events, are approximate or traditional. Short AI-assisted summaries are based on the site's own data and should not be treated as academic conclusions. The timeline, agent, biographies, map and chatbot work from data stored in the website.</p></section>
+  <section class="section-block sources-block"><h2 class="section-title">Sources and acknowledgements</h2><ul><li><b>Natural Earth</b> — geographic country-boundary dataset used to draw the SVG map. <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth website</a>.</li><li><b>Google Gemini</b> — used to create the illustrative images shown on the Home page.</li><li><b>HTML, CSS and JavaScript</b> — core technologies used to develop the website.</li></ul><p class="note">This student project is intended for educational use. Historical explanations are concise summaries, and disputed interpretations or complex historical debates are outside the scope of this introductory encyclopedia.</p></section>
+
+  <section class="section-block contact-section" id="contact">
+    <div class="contact-intro">
+      <p class="kicker">GET IN TOUCH</p>
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-intro">Have a suggestion, noticed something that needs clarification, or want to share feedback about the encyclopedia? Send a message using the form below.</p>
+    </div>
+    <form id="feedbackForm" class="card feedback-form">
+      <div class="form-row">
+        <label for="feedbackName">Your Name</label>
+        <input id="feedbackName" name="name" type="text" placeholder="Enter your name" autocomplete="name" required maxlength="80">
+      </div>
+      <div class="form-row">
+        <label for="feedbackEmail">Email</label>
+        <input id="feedbackEmail" name="email" type="email" placeholder="name@example.com" autocomplete="email" required maxlength="120">
+      </div>
+      <div class="form-row">
+        <label for="feedbackMessage">Message</label>
+        <textarea id="feedbackMessage" name="message" rows="5" placeholder="Write your feedback or question..." required maxlength="2000"></textarea>
+      </div>
+      <div class="form-submit-row">
+        <button class="btn" type="submit">Send Message <span aria-hidden="true">→</span></button>
+        <p id="feedbackStatus" class="form-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="form-disclaimer">Project demo: messages are saved in this browser only. This form is not connected to an external email service.</p>
+    </form>
+  </section>
+</main><footer></footer><script src="history-data.js"></script><script src="app.js"></script></body></html>
