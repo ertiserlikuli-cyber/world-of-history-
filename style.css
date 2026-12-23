@@ -154,3 +154,32 @@ body{background:var(--bg);color:var(--fg)}
 .territory-event-text{font-size:14px}
 .territory-caveat{color:#664A2D;background:#FBF4E8;border-color:#E9D8BA}
 @media(max-width:700px){.hero{padding:34px 22px}.page-heading{padding:38px 16px 34px}.territory-map-figure{padding:9px}}
+
+/* Restore the original branded title banners from the first World of History design.
+   The light page palette remains unchanged; only the homepage and page-heading
+   hero treatments are restored to their original dark green / burgundy designs. */
+.hero{
+  background:linear-gradient(120deg,#082e1c,#145a3c 60%,#28704d);
+  color:#fff;
+  border:0;
+  border-radius:24px;
+}
+.hero h1{color:#fff;text-shadow:none}
+.hero p:not(.eyebrow){color:#e5f0e8}
+.hero .eyebrow{color:var(--gold)}
+.hero-link{color:#fff}
+.hero-year{color:#d5e8db}
+.orbit{border-color:rgba(255,255,255,.25)}
+
+.page-heading{
+  color:#FBF7EF;
+  background:repeating-radial-gradient(circle at 50% 135%,transparent 0 46px,rgba(232,199,139,.13) 47px 48px),linear-gradient(135deg,#5C2119,#9E3A2B 55%,#6E291F);
+  border-bottom:5px double #D4AE72;
+}
+.page-heading h1{color:#FFFDF8;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.page-heading .kicker{color:#F0CF95}
+.page-heading p:not(.kicker){color:#F6E9DF}
+
+@media(max-width:700px){
+  .page-heading{padding:42px 18px 38px}
+}
