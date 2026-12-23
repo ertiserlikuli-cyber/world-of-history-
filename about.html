@@ -1,41 +1,376 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Project purpose, design, technologies, sources and feedback for the World of History interactive encyclopedia."><meta name="author" content="Yerlikuly Yertis"><title>About | World of History</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
-<body data-page="about.html"><header></header><main>
-  <section class="page-heading"><p class="kicker">PROJECT OVERVIEW</p><h1>About the project</h1><p>World of History is a themed educational website developed for the ICT course. It presents historical events, people and geographical context in one connected digital environment.</p></section>
-  <section class="section-block about-grid">
-    <article class="card"><span class="tile-number">01</span><h2>Aim and relevance</h2><p>The aim is to make introductory world-history information easier to explore. Historical facts are often spread across separate books, articles and maps. This project brings a selected timeline, biographies, a map and interactive study tools together.</p></article>
-    <article class="card"><span class="tile-number">02</span><h2>Project authors</h2><p class="author-name"><b>Yerlikuly Yertis</b></p><p>B 045 BBA in Accounting.</p></article>
-    <article class="card"><span class="tile-number">03</span><h2>AI and interactive tools</h2><p>The event agent summarizes the website's historical dataset, compares events by century. The HistoryBot uses keyword matching to find relevant events and people in the local database. These are lightweight AI-style learning demonstrations, not a general-purpose language model.</p></article>
-    <article class="card"><span class="tile-number">04</span><h2>Technologies</h2><p><b>HTML</b> defines the pages and content structure. <b>CSS</b> provides responsive layout and visual styling. <b>JavaScript</b> powers the filters, sortable table, study notes, theme switch, map markers, chatbot and event agent. Browser local storage keeps the user's study progress.</p></article>
-  </section>
-  <section class="section-block"><h2 class="section-title">How the website is organized</h2><div class="process-list"><article><b>Home</b><p>Introduces the topic, explains how to use the encyclopedia and presents AI-generated historical illustrations.</p></article><article><b>Events & AI</b><p>Combines the historical timeline, a data-based agent, search filters and a study table.</p></article><article><b>Figures</b><p>Contains biographies and the multimedia section with manually controlled video and audio playback.</p></article><article><b>Map</b><p>Shows the locations of historical milestones on a world map with country outlines and regional summaries.</p></article><article><b>Chatbot</b><p>The HistoryBot can be opened from every page to look up a person, event or year included in the website's data.</p></article></div></section>
-  <section class="section-block article-block"><h2 class="section-title">Development approach</h2><p>The project was developed as a collection of linked HTML pages sharing one stylesheet, one historical data file and one JavaScript application file. This structure makes the navigation and visual design consistent while allowing each page to focus on a different type of information.</p><p>The historical data is stored in a structured JavaScript array. The Events page reads these records to build the table and filters. The Map page converts each event's longitude and latitude into a position on the SVG map. The Figures page creates profile cards from a separate people dataset.</p><p>Interactive features were tested as part of the user journey: changing the page theme, navigating between sections, filtering and sorting events, entering personal notes, marking events as studied, choosing an agent period, opening the chatbot and selecting map markers.</p><h3>Limitations</h3><p>The event collection is selective rather than exhaustive. Some dates, especially for ancient events, are approximate or traditional. Short AI-assisted summaries are based on the site's own data and should not be treated as academic conclusions. The timeline, agent, biographies, map and chatbot work from data stored in the website.</p></section>
-  <section class="section-block sources-block"><h2 class="section-title">Sources and acknowledgements</h2><ul><li><b>Natural Earth</b> — geographic country-boundary dataset used to draw the SVG map. <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth website</a>.</li><li><b>Google Gemini</b> — used to create the illustrative images shown on the Home page.</li><li><b>HTML, CSS and JavaScript</b> — core technologies used to develop the website.</li></ul><p class="note">This student project is intended for educational use. Historical explanations are concise summaries, and disputed interpretations or complex historical debates are outside the scope of this introductory encyclopedia.</p></section>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project purpose, website structure, technologies, historical references and acknowledgements for World of History.">
+  <meta name="author" content="Yerlikuly Yertis">
+  <title>About | World of History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="about.html">
+  <header></header>
 
-  <section class="section-block contact-section" id="contact">
-    <div class="contact-intro">
-      <p class="kicker">GET IN TOUCH</p>
-      <h2 class="section-title">Contact Us</h2>
-      <p class="section-intro">Have a suggestion, noticed something that needs clarification, or want to share feedback about the encyclopedia? Send a message using the form below.</p>
-    </div>
-    <form id="feedbackForm" class="card feedback-form">
-      <div class="form-row">
-        <label for="feedbackName">Your Name</label>
-        <input id="feedbackName" name="name" type="text" placeholder="Enter your name" autocomplete="name" required maxlength="80">
+  <main>
+    <!-- Shared burgundy title banner used by all internal pages. -->
+    <section class="page-heading">
+      <p class="kicker">PROJECT OVERVIEW</p>
+      <h1>About the project</h1>
+      <p>
+        World of History is an educational website developed for the ICT course.
+        It brings historical events, biographies, geographical context and interactive
+        study tools together in one connected digital encyclopedia.
+      </p>
+    </section>
+
+    <!-- Short project summary. -->
+    <section class="section-block about-grid">
+      <article class="card">
+        <span class="tile-number">01</span>
+        <h2>Aim and relevance</h2>
+        <p>
+          The aim is to make introductory world-history information easier to explore.
+          Historical facts are often spread across separate books, articles and maps.
+          This project brings a selected timeline, biographies, a world map and study
+          tools together so visitors can compare dates, people and places.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="tile-number">02</span>
+        <h2>Project author</h2>
+        <p class="author-name"><b>Yerlikuly Yertis</b></p>
+        <p>B 045 BBA in Accounting · Narxoz University.</p>
+      </article>
+
+      <article class="card">
+        <span class="tile-number">03</span>
+        <h2>AI-assisted and interactive tools</h2>
+        <p>
+          The Home page contains historical illustrations generated with Google Gemini.
+          The Events Analysis Agent works with the website's local event dataset and uses
+          JavaScript rules to count and compare records. HistoryBot searches the local
+          event and biography records using keyword matching. The agent and chatbot are
+          data-driven learning demonstrations; they are not connected to a live
+          generative-AI API.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="tile-number">04</span>
+        <h2>Technologies</h2>
+        <p>
+          <b>HTML</b> defines the five pages and their content. <b>CSS</b> controls the
+          shared visual style and responsive layout. <b>JavaScript</b> builds the shared
+          navigation, filters and sorts the event table, saves study notes, runs the
+          analysis agent, powers HistoryBot and displays map information. The separate
+          <code>history-data.js</code> file stores the event, biography and territory data.
+          Browser local storage keeps study progress and demonstration feedback on the
+          same device and browser.
+        </p>
+      </article>
+    </section>
+
+    <!-- One concise explanation of each page. -->
+    <section class="section-block">
+      <h2 class="section-title">How the website is organized</h2>
+      <div class="process-list">
+        <article>
+          <b>Home</b>
+          <p>Introduces the encyclopedia, explains how to use it and presents six AI-generated historical illustrations.</p>
+        </article>
+        <article>
+          <b>Events &amp; AI</b>
+          <p>Combines the 25-event timeline, a data-based analysis agent, search filters, sorting and a dynamic study table.</p>
+        </article>
+        <article>
+          <b>Figures</b>
+          <p>Displays eight biography cards and a multimedia section with manually controlled video and audio playback.</p>
+        </article>
+        <article>
+          <b>Map</b>
+          <p>Shows 25 historical event markers, regional summaries and separate profiles describing later territorial peaks.</p>
+        </article>
+        <article>
+          <b>HistoryBot</b>
+          <p>Can be opened from every page to look up a person, event or year included in the website's local data.</p>
+        </article>
       </div>
-      <div class="form-row">
-        <label for="feedbackEmail">Email</label>
-        <input id="feedbackEmail" name="email" type="email" placeholder="name@example.com" autocomplete="email" required maxlength="120">
+    </section>
+
+    <!-- A readable overview of how the project files and features work together. -->
+    <section class="section-block article-block" id="development">
+      <h2 class="section-title">Development structure</h2>
+      <p>
+        The website is a static multi-page project. Each HTML file represents one page,
+        while the shared stylesheet, data file and JavaScript file keep the design and
+        interactive features consistent. The project is published with GitHub Pages.
+      </p>
+
+      <h3>How the main files work together</h3>
+      <p>
+        <b>1. HTML pages</b> — <code>index.html</code>, <code>events.html</code>,
+        <code>figures.html</code>, <code>map.html</code> and <code>about.html</code>
+        contain the page sections and the elements that JavaScript uses.
+      </p>
+      <p>
+        <b>2. style.css</b> — contains the colour palette, typography, shared navigation,
+        the green Home banner, burgundy internal-page banners, cards, tables, map styling
+        and mobile layout rules. All five pages use the same stylesheet.
+      </p>
+      <p>
+        <b>3. history-data.js</b> — stores the information separately from the interface.
+        The <code>EVENTS</code> array contains 25 timeline milestones, the
+        <code>PEOPLE</code> array contains nine biography/search records, and
+        <code>TERRITORY_DATA</code> contains 25 map profiles. A territory profile is
+        matched to an event by its title.
+      </p>
+      <p>
+        <b>4. app.js</b> — creates the shared navigation and footer, runs HistoryBot,
+        manages the Events page, creates biography cards, displays map profiles, saves
+        the About feedback demonstration and controls small page animations. Its numbered
+        sections follow the main features of the website.
+      </p>
+
+      <h3>How the interactive components work</h3>
+      <p>
+        The Events Analysis Agent filters the <code>EVENTS</code> array, counts records by
+        region or century, finds the earliest and latest entries and displays a summary.
+        The dynamic table uses the same records for search, filters, sorting, personal notes
+        and study checkboxes. The results are calculated in the browser; no external AI
+        service is called by this agent.
+      </p>
+      <p>
+        HistoryBot compares words from a question with event titles, descriptions and
+        biography records. It scores possible matches and displays the closest result
+        found in the local database. It is a keyword-matching chatbot, not a general-purpose
+        language model.
+      </p>
+      <p>
+        The Map page uses simplified present-day country outlines as a geographical base.
+        JavaScript places each event marker from its latitude and longitude. When a marker
+        is selected, the matching <code>TERRITORY_DATA</code> profile supplies the historical
+        explanation, geographical extent, area estimate where supported, map links and
+        event-specific references. Modern country outlines are not presented as historical
+        borders.
+      </p>
+
+      <h3>Storage, testing and limitations</h3>
+      <p>
+        Personal notes, study progress and the About feedback demonstration are saved in
+        the visitor's browser with <code>localStorage</code>. They are not uploaded to a
+        shared database and do not automatically appear on another device. The feedback
+        form is a demonstration and does not send an email.
+      </p>
+      <p>
+        The timeline is a curated sample rather than a complete history of the world.
+        Some ancient dates are approximate or traditional. Historical borders changed
+        over time and may be disputed, so the Map page does not draw one definitive border
+        for every historical state. Twelve territory profiles include an approximate area
+        value; the other profiles use geographical descriptions where a single number would
+        create false precision. Each of the 25 profiles contains its own source links.
+      </p>
+      <p>
+        The visual system is consistent across the five pages: the Home page uses a green
+        introductory banner, while the internal pages share the burgundy title banner.
+      </p>
+    </section>
+
+    <!-- Selected bibliography. Map profiles retain their own event-specific references. -->
+    <section class="section-block sources-block" id="sources">
+      <h2 class="section-title">Sources and acknowledgements</h2>
+      <p class="section-intro">
+        This selected bibliography lists institutional, university, educational and
+        geographic references relevant to the website's historical summaries and map.
+        The 25 territory profiles on the Map page also retain their own event-specific
+        references and map credits.
+      </p>
+
+      <div class="source-groups">
+        <article class="card source-group">
+          <h3>Historical and educational references</h3>
+          <ol>
+            <li>
+              <a href="https://www.metmuseum.org/toah/ht/02/afe" target="_blank" rel="noopener noreferrer">The Metropolitan Museum of Art. Egypt, 8000–2000 B.C. — Heilbrunn Timeline of Art History.</a>
+              <span>Chronology and archaeological context for early Egyptian history.</span>
+            </li>
+            <li>
+              <a href="https://www.library.gov.au/learn/digital-classroom/medium-aevum-middle-age/imperium-romanum-roman-empire" target="_blank" rel="noopener noreferrer">National Library of Australia. Imperium Romanum — The Roman Empire.</a>
+              <span>Educational reference on the Roman Empire and its historical development.</span>
+            </li>
+            <li>
+              <a href="https://www.hist.cam.ac.uk/age-justinian" target="_blank" rel="noopener noreferrer">University of Cambridge, Faculty of History. The Age of Justinian.</a>
+              <span>University course material on Justinian's reign and the Byzantine Empire.</span>
+            </li>
+            <li>
+              <a href="https://openstax.org/books/world-history-volume-1/pages/10-2-the-byzantine-empire-and-persia" target="_blank" rel="noopener noreferrer">OpenStax. World History, Volume 1 — The Byzantine Empire and Persia.</a>
+              <span>Open educational textbook section on the Byzantine and Sasanian empires.</span>
+            </li>
+            <li>
+              <a href="https://www.unesco.org/en/silkroads/about-programme" target="_blank" rel="noopener noreferrer">UNESCO. About the Silk Roads Programme.</a>
+              <span>Institutional overview of cultural, commercial and scientific exchange along the Silk Roads.</span>
+            </li>
+            <li>
+              <a href="https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/medieval/magna-carta/" target="_blank" rel="noopener noreferrer">The National Archives (UK). Magna Carta.</a>
+              <span>Historical documents and background for the 1215 charter.</span>
+            </li>
+            <li>
+              <a href="https://www.english-heritage.org.uk/visit/places/dover-castle/history-and-stories/angevin-empire" target="_blank" rel="noopener noreferrer">English Heritage. The Angevin Empire.</a>
+              <span>Institutional overview of Henry II's lands and the Angevin period.</span>
+            </li>
+            <li>
+              <a href="https://etc.usf.edu/maps/pages/3600/3646/3646.htm" target="_blank" rel="noopener noreferrer">University of South Florida. The Moslem Empire under the Omayyad Caliphate, AD 750 [Map].</a>
+              <span>Historical map showing the Umayyad Caliphate and neighbouring territories.</span>
+            </li>
+            <li>
+              <a href="https://files.archaeolingua.hu/Laszlovszky60/Final.pdf#page=24" target="_blank" rel="noopener noreferrer">Pow, S. The Mongol Empire's Northern Border: Re-evaluating the Surface Area of the Mongol Empire.</a>
+              <span>Research on the uncertainty of the Mongol Empire's northern frontier and area estimates.</span>
+            </li>
+            <li>
+              <a href="https://e-history.kz/en/projects/show/23318" target="_blank" rel="noopener noreferrer">E-history.kz. Establishment of the Kazakh Khanate.</a>
+              <span>Historical overview of the Khanate's formation in the fifteenth century.</span>
+            </li>
+            <li>
+              <a href="https://e-history.kz/en/projects/show/23319" target="_blank" rel="noopener noreferrer">E-history.kz. Kazakh Khanate in the XVI century.</a>
+              <span>Background on the Khanate's rise and its expansion under Qasym Khan.</span>
+            </li>
+            <li>
+              <a href="https://blog.sciencemuseum.org.uk/steaming-through-the-centuries/" target="_blank" rel="noopener noreferrer">Science Museum Group. Steaming Through the Centuries.</a>
+              <span>Museum-curator background on steam power and the Industrial Revolution.</span>
+            </li>
+            <li>
+              <a href="https://science.nasa.gov/resource/yuri-gagarin-first-human-in-space/" target="_blank" rel="noopener noreferrer">NASA. Yuri Gagarin: First Human in Space.</a>
+              <span>Institutional reference for the first human spaceflight in 1961.</span>
+            </li>
+            <li>
+              <a href="https://www.un.org/en/about-us/un-charter" target="_blank" rel="noopener noreferrer">United Nations. United Nations Charter.</a>
+              <span>Official information about the founding document of the United Nations.</span>
+            </li>
+          </ol>
+        </article>
+
+        <article class="card source-group">
+          <h3>Geographic data and map references</h3>
+          <ol>
+            <li>
+              <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/" target="_blank" rel="noopener noreferrer">Natural Earth. 1:110m Cultural Vectors, version 5.1.1.</a>
+              <span>Geographic dataset used as the base for present-day country outlines on the SVG map.</span>
+            </li>
+            <li>
+              <a href="https://commons.wikimedia.org/wiki/File:Mongol_Empire_(greatest_extent).svg" target="_blank" rel="noopener noreferrer">Wikimedia Commons. Mongol Empire (greatest extent) [Map].</a>
+              <span>Map reference linked from the Mongol Empire territorial profile; see the file page for author and licence details.</span>
+            </li>
+            <li>
+              <a href="https://commons.wikimedia.org/wiki/File:Kazakhstan_location_map.svg" target="_blank" rel="noopener noreferrer">NordNordWest. Kazakhstan location map [Map]. Wikimedia Commons.</a>
+              <span>Modern geographical reference map; see the file page for source and reuse details.</span>
+            </li>
+          </ol>
+          <p class="source-note">
+            Present-day country outlines are used only for geographical orientation.
+            They must not be interpreted as the borders of historical states.
+          </p>
+        </article>
+
+        <article class="card source-group">
+          <h3>Official geographical information</h3>
+          <ol>
+            <li>
+              <a href="https://www.gov.kz/article/19305?lang=en" target="_blank" rel="noopener noreferrer">Government of Kazakhstan. About Kazakhstan.</a>
+              <span>Official reference for the modern Republic of Kazakhstan and its territory.</span>
+            </li>
+            <li>
+              <a href="https://data.un.org/legacy/en/iso/gr.html" target="_blank" rel="noopener noreferrer">United Nations Statistics Division. UNData — Greece.</a>
+              <span>Reference data for the modern state of Greece.</span>
+            </li>
+            <li>
+              <a href="https://data.worldbank.org/indicator/AG.SRF.TOTL.K2?locations=IN" target="_blank" rel="noopener noreferrer">World Bank. Surface area — India.</a>
+              <span>Modern country indicator; not a historical empire-area estimate.</span>
+            </li>
+            <li>
+              <a href="https://www.umweltbundesamt.de/daten/umweltzustand-trends/flaeche-boden-land-oekosysteme/flaechennutzung-in-deutschland" target="_blank" rel="noopener noreferrer">German Environment Agency (Umweltbundesamt). Land use in Germany.</a>
+              <span>Official current geographical information for modern Germany.</span>
+            </li>
+          </ol>
+        </article>
+
+        <article class="card source-group">
+          <h3>Technology and visual acknowledgements</h3>
+          <ol>
+            <li>
+              <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer">MDN Web Docs. HTML documentation.</a>
+              <span>Reference for page structure and semantic HTML elements.</span>
+            </li>
+            <li>
+              <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference" target="_blank" rel="noopener noreferrer">MDN Web Docs. CSS reference.</a>
+              <span>Reference for styling, layout and responsive presentation.</span>
+            </li>
+            <li>
+              <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide" target="_blank" rel="noopener noreferrer">MDN Web Docs. JavaScript Guide.</a>
+              <span>Reference for arrays, objects, functions and browser interaction.</span>
+            </li>
+            <li>
+              <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Google Gemini.</a>
+              <span>AI image-generation tool credited for the six Home-page historical illustrations.</span>
+            </li>
+          </ol>
+          <p class="source-note">
+            The illustrations are educational interpretations, not historical photographs
+            or primary evidence. Individual historical map previews retain their own
+            author and licence links beside the image.
+          </p>
+        </article>
       </div>
-      <div class="form-row">
-        <label for="feedbackMessage">Message</label>
-        <textarea id="feedbackMessage" name="message" rows="5" placeholder="Write your feedback or question..." required maxlength="2000"></textarea>
+
+      <p class="note">
+        This student project is intended for educational use. Historical explanations are
+        concise summaries. Dates and territorial estimates may be approximate; disputed
+        interpretations require consultation of the linked sources and further academic
+        research. The list above is a selected bibliography, while individual Map profiles
+        provide their own references for the corresponding events and states.
+      </p>
+    </section>
+
+    <!-- The form is intentionally a local browser demonstration. -->
+    <section class="section-block contact-section" id="contact">
+      <div class="contact-intro">
+        <p class="kicker">GET IN TOUCH</p>
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-intro">
+          Have a suggestion, noticed something that needs clarification, or want to share
+          feedback about the encyclopedia? Send a message using the form below.
+        </p>
       </div>
-      <div class="form-submit-row">
-        <button class="btn" type="submit">Send Message <span aria-hidden="true">→</span></button>
-        <p id="feedbackStatus" class="form-status" role="status" aria-live="polite"></p>
-      </div>
-      <p class="form-disclaimer">Project demo: messages are saved in this browser only. This form is not connected to an external email service.</p>
-    </form>
-  </section>
-</main><footer></footer><script src="history-data.js"></script><script src="app.js"></script></body></html>
+
+      <form id="feedbackForm" class="card feedback-form">
+        <div class="form-row">
+          <label for="feedbackName">Your Name</label>
+          <input id="feedbackName" name="name" type="text" placeholder="Enter your name" autocomplete="name" required maxlength="80">
+        </div>
+        <div class="form-row">
+          <label for="feedbackEmail">Email</label>
+          <input id="feedbackEmail" name="email" type="email" placeholder="name@example.com" autocomplete="email" required maxlength="120">
+        </div>
+        <div class="form-row">
+          <label for="feedbackMessage">Message</label>
+          <textarea id="feedbackMessage" name="message" rows="5" placeholder="Write your feedback or question..." required maxlength="2000"></textarea>
+        </div>
+        <div class="form-submit-row">
+          <button class="btn" type="submit">Send Message <span aria-hidden="true">→</span></button>
+          <p id="feedbackStatus" class="form-status" role="status" aria-live="polite"></p>
+        </div>
+        <p class="form-disclaimer">
+          Project demo: messages are saved in this browser only. This form is not connected
+          to an external email service.
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer></footer>
+  <script src="history-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,27 +1,34 @@
-WORLD OF HISTORY — ICT PROJECT
-Author: Yerlikuly Yertis
-Degree Program: B 045 BBA in Accounting
-Course: ICT — Information and Communication Technologies
-Narxoz University, School of Digital Technologies
+WORLD OF HISTORY — PROJECT FILES
+================================
 
-PAGES
-- index.html: Home and six AI-generated educational illustrations
-- events.html: Historical timeline, data-based AI agent and study table
-- figures.html: Historical biographies, video and audio
-- map.html: Interactive map with country boundaries and event markers
-- about.html: Project information and contact / feedback demonstration
+A static five-page educational website for the ICT course, published with GitHub Pages.
 
-FEATURES
-- Responsive navigation with active-page indicator
-- Unified light visual theme across all pages
-- Search, filters, sorting, personal notes and studied status
-- Historical agent and HistoryBot
-- Interactive map markers with 25 sourced historical territorial-peak profiles
-- Historical map preview for the Mongol Empire (CC BY-SA 4.0) and present-day Kazakhstan (UN-derived map); the Kazakh Khanate profile links to the historical map in a Kazakhstan university textbook
-- Contact form demo stores feedback in this browser only. It does not send email.
-- Return to beginning control on every page
+MAIN PAGES
+- index.html: Home
+- events.html: Timeline, data-based agent and dynamic study table
+- figures.html: Historical biographies and multimedia
+- map.html: Interactive map and historical territory profiles
+- about.html: Project description, development approach and selected bibliography
+
+SHARED FILES
+- style.css: Shared visual system, green Home hero and burgundy internal-page banners
+- history-data.js: EVENTS, PEOPLE and TERRITORY_DATA
+- app.js: Navigation, HistoryBot, Events tools, Figures, Map and About feedback demo
+- assets/: Images, video and music
+- CODE_GUIDE_RU.md: Russian guide to the code and oral explanation
+
+DATA AND FUNCTIONALITY
+- 25 historical events and 25 territory profiles
+- 9 people records; 8 biography cards are displayed on Figures
+- Each territory profile has its own source links
+- 12 profiles include a numerical area estimate; other profiles use a geographical description
+- The Events Agent and HistoryBot are local JavaScript/data-driven tools, not external generative-AI APIs
+- Study notes and the feedback demonstration are stored in the current browser only
 
 PUBLISHING
-Upload all files and the assets folder to the root of a GitHub Pages repository.
-Keep the relative file structure unchanged. The Google Fonts stylesheet needs
-an internet connection; the local content works offline.
+Keep all five HTML files, style.css, history-data.js and app.js in the repository root.
+Keep all media files inside the assets folder. GitHub Pages should publish the main branch
+from the repository root. index.html is the home page.
+
+The Map uses modern country outlines as a geographical base. They must not be interpreted
+as the exact borders of historical states.
