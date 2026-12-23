@@ -8,19 +8,9 @@ const yearLabel = (year) => year < 0 ? `${Math.abs(year)} BCE` : `${year} CE`;
 const PAGES = [['index', 'Home'], ['events', 'Events & AI'], ['figures', 'Figures'], ['map', 'Map'], ['about', 'About']];
 const navLinks = () => PAGES.map(([file, label]) => `<a href="${file}.html"${page === `${file}.html` ? ' class="on" aria-current="page"' : ''}>${label}</a>`).join('');
 
-$('header').innerHTML = `<a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">⌛</span><span>World of History</span></a><nav aria-label="Main navigation">${navLinks()}<button id="theme" class="theme-toggle" aria-label="Switch to dark theme" title="Change theme">☾</button></nav>`;
+$('header').innerHTML = `<a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">⌛</span><span>World of History</span></a><nav aria-label="Main navigation">${navLinks()}</nav>`;
 $('footer').innerHTML = `<div><h3>World of History</h3><p>An interactive student encyclopedia connecting historical events, people and places.</p><p class="footer-author"><b>Author:</b> Yerlikuly Yertis</p></div><div><h3>Course Information</h3><p>ICT — Information and Communication Technologies<br>Narxoz University · School of Digital Technologies</p><h3 class="degree-heading">Degree Programs</h3><p>B 045 BBA in Accounting</p></div><div><h3>Explore the website</h3>${navLinks()}</div><p class="footer-bottom">© 2026 Yerlikuly Yertis · ICT Project</p>`;
 
-document.documentElement.dataset.theme = store.get('theme') || 'light';
-$('#theme').textContent = document.documentElement.dataset.theme === 'dark' ? '☀' : '☾';
-$('#theme').setAttribute('aria-label', document.documentElement.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-$('#theme').onclick = () => {
-  const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-  document.documentElement.dataset.theme = next;
-  store.set('theme', next);
-  $('#theme').textContent = next === 'dark' ? '☀' : '☾';
-  $('#theme').setAttribute('aria-label', next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-};
 
 document.body.insertAdjacentHTML('beforeend', `<button id="up" aria-label="Return to beginning">↑ Return to beginning</button><button id="open" aria-expanded="false" aria-controls="chat">HistoryBot</button><section id="chat" hidden aria-label="History chatbot"><div class="chat-head"><b>HistoryBot</b><button id="close-chat" aria-label="Close chat">×</button></div><div id="log" aria-live="polite"><p class="bot">Ask about an event, a person or a year. Try “1465”, “Abai” or “Berlin Wall”.</p></div><input id="msg" placeholder="Type a history question and press Enter" aria-label="History question"></section>`);
 $('#up').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -135,8 +125,83 @@ if (page === 'figures.html') {
 }
 
 if (page === 'map.html') {
-  const formatLocation = event => `${yearLabel(event.year)} · ${event.title} (${event.region}). ${event.text}`;
-  const showEvent = event => { $('#info').textContent = formatLocation(event); };
+  const info = $('#info');
+  const safe = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[char]));
+  const maxArea = 24000000;
+  const renderTerritory = (event) => {
+    const data = TERRITORY_DATA[event.title] || {
+      polity: 'Historical context not yet documented',
+      peak: 'No verified peak-period record is attached to this event.',
+      areaLabel: 'No reliable area estimate',
+      extent: 'The marker indicates the approximate location of the event, not a complete territorial boundary.',
+      modernPlaces: 'See the event sources for further context.',
+      note: 'The project avoids assigning a modern national boundary to a historical event where that would be misleading.',
+      sources: []
+    };
+    const areaBlock = data.areaKm2
+      ? `<strong class="area-number">${safe(data.areaLabel)}</strong>
+         <div class="area-meter" role="img" aria-label="Approximate area comparison: ${safe(data.areaLabel)}">
+           <span style="width:${Math.max(1, Math.min(100, data.areaKm2 / maxArea * 100)).toFixed(1)}%"></span>
+         </div>
+         <p class="area-scale-note">Scale bar is illustrative only. Comparisons are not strictly like-for-like: historical imperial control, modern state territory, land area and water area use different definitions.</p>`
+      : `<strong class="area-number area-unavailable">${safe(data.areaLabel || 'No reliable area estimate')}</strong>
+         <p class="area-scale-note">A single figure is not shown where borders, effective control or historical measurement are too uncertain. The geographical description and sources are provided instead.</p>`;
+    const sourceLinks = (data.sources || []).map(source =>
+      `<li><a href="${safe(source.url)}" target="_blank" rel="noopener noreferrer">${safe(source.label)} ↗</a></li>`
+    ).join('');
+    const mapLink = data.mapUrl
+      ? `<a class="territory-map-link" href="${safe(data.mapUrl)}" target="_blank" rel="noopener noreferrer">${safe(data.mapLabel || 'Open historical map')} ↗</a>`
+      : '';
+    const mapPreview = data.mapImageUrl
+      ? `<figure class="territory-map-figure"><a href="${safe(data.mapUrl || data.mapImageCreditUrl || data.mapImageUrl)}" target="_blank" rel="noopener noreferrer"><img class="territory-map-image" src="${safe(data.mapImageUrl)}" alt="${safe(data.mapImageAlt || 'Historical territory map')}" loading="lazy"></a><figcaption>${safe(data.mapImageCredit || 'Historical map; see the source page for attribution and licence.')}${data.mapImageCreditUrl ? ` <a href="${safe(data.mapImageCreditUrl)}" target="_blank" rel="noopener noreferrer">Source and licence ↗</a>` : ''}</figcaption></figure>`
+      : '';
+    info.innerHTML = `
+      <article class="territory-panel">
+        <div class="territory-heading">
+          <div><p class="territory-eyebrow">SELECTED HISTORICAL MILESTONE</p>
+            <h3>${safe(event.title)}</h3>
+            <p class="territory-date">${safe(yearLabel(event.year))} <span>·</span> ${safe(event.region)} <span>·</span> ${safe(event.era)}</p>
+          </div>
+          <span class="territory-stamp">${safe(data.shortLabel || 'TERRITORY FILE')}</span>
+        </div>
+        <p class="territory-event-text">${safe(event.text)}</p>
+        <div class="territory-data-grid">
+          <section class="territory-data-block">
+            <span class="territory-label">STATE / POLITY</span>
+            <h4>${safe(data.polity)}</h4>
+            <p>${safe(data.peak)}</p>
+          </section>
+          <section class="territory-data-block area-block">
+            <span class="territory-label">LATER TERRITORIAL PEAK</span>
+            ${areaBlock}
+          </section>
+        </div>
+        <section class="territory-description">
+          <h4>Geographical extent</h4>
+          <p>${safe(data.extent)}</p>
+        </section>
+        ${data.modernPlaces ? `<section class="territory-description"><h4>Modern geographical reference</h4><p>${safe(data.modernPlaces)}</p></section>` : ''}
+        ${data.note ? `<p class="territory-caveat"><b>Historical note:</b> ${safe(data.note)}</p>` : ''}
+        ${mapPreview}
+        <div class="territory-links">
+          ${mapLink}
+          ${sourceLinks ? `<div class="territory-sources"><h4>Sources and further reading</h4><ul>${sourceLinks}</ul></div>` : '<p class="territory-no-source">No external reference has been attached to this entry yet.</p>'}
+        </div>
+      </article>`;
+    const mapImage = info.querySelector('.territory-map-image');
+    if (mapImage) mapImage.addEventListener('error', () => {
+      const figure = mapImage.closest('.territory-map-figure');
+      if (figure) figure.remove();
+    }, { once: true });
+  };
+
+  const showEvent = (event, marker = null, button = null) => {
+    renderTerritory(event);
+    document.querySelectorAll('#dots circle').forEach(dot => dot.classList.toggle('is-selected', dot === marker));
+    document.querySelectorAll('#places .place-pill').forEach(item => item.classList.toggle('is-selected', item === button));
+  };
   const drawEvents = (era = '') => {
     const list = EVENTS.filter(event => !era || event.era === era);
     const dots = $('#dots'); dots.textContent = '';
@@ -145,25 +210,29 @@ if (page === 'map.html') {
       const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
       circle.setAttribute('cx', (event.lon + 180) / 360 * 1000);
       circle.setAttribute('cy', (90 - event.lat) / 180 * 500);
-      circle.setAttribute('r', 6.2); circle.setAttribute('tabindex', '0'); circle.setAttribute('role', 'button');
+      circle.setAttribute('r', 6.8); circle.setAttribute('tabindex', '0'); circle.setAttribute('role', 'button');
       circle.setAttribute('aria-label', `${event.title}, ${yearLabel(event.year)}`);
       const title = document.createElementNS('http://www.w3.org/2000/svg', 'title'); title.textContent = `${yearLabel(event.year)} — ${event.title}`; circle.append(title);
-      circle.addEventListener('click', () => showEvent(event));
-      circle.addEventListener('keydown', key => { if (key.key === 'Enter' || key.key === ' ') { key.preventDefault(); showEvent(event); } });
+      circle.addEventListener('click', () => showEvent(event, circle, button));
+      circle.addEventListener('keydown', key => { if (key.key === 'Enter' || key.key === ' ') { key.preventDefault(); showEvent(event, circle, button); } });
       dots.append(circle);
-      const button = document.createElement('button'); button.className = 'place-pill'; button.textContent = `${yearLabel(event.year)} · ${event.title}`; button.onclick = () => showEvent(event); $('#places').append(button);
+      const button = document.createElement('button'); button.className = 'place-pill'; button.type = 'button';
+      button.textContent = `${yearLabel(event.year)} · ${event.title}`;
+      button.addEventListener('click', () => showEvent(event, circle, button));
+      $('#places').append(button);
+      if (list[0] === event) showEvent(event, circle, button);
     });
-    if (list[0]) showEvent(list[0]);
+    if (!list.length) info.textContent = 'There are no milestones in this period.';
   };
   const eraButtons = $('#eras');
   ['', ...new Set(EVENTS.map(event => event.era))].forEach(era => {
-    const button = document.createElement('button'); button.className = 'filter-pill'; button.textContent = era || 'All periods';
-    button.onclick = () => { eraButtons.querySelectorAll('button').forEach(item => item.classList.toggle('selected', item === button)); drawEvents(era); };
+    const button = document.createElement('button'); button.className = 'filter-pill'; button.type = 'button'; button.textContent = era || 'All periods';
+    button.addEventListener('click', () => { eraButtons.querySelectorAll('button').forEach(item => item.classList.toggle('selected', item === button)); drawEvents(era); });
     eraButtons.append(button);
     if (!era) button.classList.add('selected');
   });
   $('#regions').innerHTML = [...new Set(EVENTS.map(event => event.region))].sort().map(region => `
-    <article class="card region-card"><h3>${region}</h3><p>${EVENTS.filter(event => event.region === region).length} milestones in this region.</p><ul>${EVENTS.filter(event => event.region === region).map(event => `<li><b>${yearLabel(event.year)}:</b> ${event.title}</li>`).join('')}</ul></article>`).join('');
+    <article class="card region-card"><h3>${safe(region)}</h3><p>${EVENTS.filter(event => event.region === region).length} milestones in this region.</p><ul>${EVENTS.filter(event => event.region === region).map(event => `<li><b>${safe(yearLabel(event.year))}:</b> ${safe(event.title)}</li>`).join('')}</ul></article>`).join('');
   drawEvents('');
 }
 

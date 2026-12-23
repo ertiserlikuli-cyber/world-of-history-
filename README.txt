@@ -13,10 +13,11 @@ PAGES
 
 FEATURES
 - Responsive navigation with active-page indicator
-- Light / dark themes saved in browser storage
+- Unified light visual theme across all pages
 - Search, filters, sorting, personal notes and studied status
 - Historical agent and HistoryBot
-- Interactive map markers and regional summaries
+- Interactive map markers with 25 sourced historical territorial-peak profiles
+- Historical map preview for the Mongol Empire (CC BY-SA 4.0) and present-day Kazakhstan (UN-derived map); the Kazakh Khanate profile links to the historical map in a Kazakhstan university textbook
 - Contact form demo stores feedback in this browser only. It does not send email.
 - Return to beginning control on every page
 
