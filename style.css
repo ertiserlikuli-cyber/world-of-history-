@@ -2923,3 +2923,11 @@ audio {
     transition: none !important;
   }
 }
+/* HistoryBot: suggested questions and Send button */
+#chat{max-height:calc(100vh - 100px);overflow-y:auto}
+#log{max-height:28vh}
+.chat-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chat-chips button{font:inherit;font-size:12px;padding:5px 10px;border-radius:99px;border:1px solid #9E3A2B;background:transparent;color:inherit;cursor:pointer}
+.chat-row{display:flex;gap:6px}
+#chat .chat-row input{flex:1;min-width:0}
+.chat-row button{font:inherit;font-weight:600;border:0;border-radius:99px;padding:0 16px;background:#9E3A2B;color:#fff;cursor:pointer}
