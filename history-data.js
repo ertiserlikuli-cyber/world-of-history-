@@ -802,3 +802,30 @@ const TERRITORY_DATA = {
     "mapImageCreditUrl": "https://commons.wikimedia.org/wiki/File:Kazakhstan_location_map.svg"
   }
 };
+
+// Extra HistoryBot answers: [sample question, keywords, answer]
+const BOT_FAQ = [
+["Hello", "hello|hi|hey|good morning|good evening", "Hello! Ask me about an event, a person or a year, or tap a question below."],
+["What can you do?", "what can you do|help|who are you", "I answer questions about the events, people and history topics stored in this website."],
+["Are you a real AI?", "are you ai|real ai|are you a robot|neural network", "No. I am a keyword-based JavaScript bot. I search prepared data and do not generate new text."],
+["Who made this website?", "who made this|who created this|author of this|who is the author", "This website was created by Yerlikuly Yertis as an ICT course project at Narxoz University."],
+["How do I use the timeline?", "use the timeline|how to search|save notes|study notes", "Open Events & AI. Search or filter the table, sort it by year, write notes and mark events as studied."],
+["Where is the map?", "where is the map|open the map|interactive map", "Choose Map in the top menu, then select a point or an event name."],
+["What is the video about?", "video", "The video on the Figures page is about Leonardo da Vinci, Napoleon Bonaparte and Albert Einstein."],
+["Who was Napoleon?", "napoleon|bonaparte", "Napoleon Bonaparte (1769–1821) was a French general who became Emperor of the French. The Civil Code of 1804 is part of his legacy."],
+["Who was Einstein?", "einstein|relativity", "Albert Einstein (1879–1955) was a theoretical physicist who developed the theory of relativity."],
+["Who was Isaac Newton?", "newton|gravity", "Isaac Newton (1643–1727) was an English scientist known for the laws of motion and universal gravitation."],
+["Who was Alexander the Great?", "alexander the great|alexander of macedon", "Alexander the Great (356–323 BCE) was a king of Macedon whose conquests reached from Greece to India."],
+["Who was Tomyris?", "tomyris", "Tomyris was a queen of the Massagetae. According to Herodotus, her army defeated Cyrus the Great around 530 BCE."],
+["Who was Ablai Khan?", "ablai|abylai", "Ablai Khan (1711–1781) was a Kazakh ruler who strengthened the khanate and balanced relations with Russia and Qing China."],
+["What was the Silk Road?", "silk road|silk roads", "The Silk Roads were routes linking Asia and Europe that carried goods, ideas and technologies."],
+["Who built the pyramids?", "pyramid|pyramids", "Ancient Egyptians built the pyramids as royal tombs. The Great Pyramid of Giza was built for Khufu around 2560 BCE."],
+["What was Ancient Greece?", "ancient greece|greek civilization", "Ancient Greece was a group of city-states known for philosophy, theatre and early democracy in Athens."],
+["Who were the Vikings?", "viking|vikings", "The Vikings were seafarers from Scandinavia who raided, traded and settled between the late 8th and 11th centuries."],
+["What was the Renaissance?", "renaissance", "The Renaissance was a cultural revival in Europe, roughly the 14th to 17th centuries, that began in Italy."],
+["What was the Industrial Revolution?", "industrial revolution", "It was the shift to machine production and steam power that began in Britain in the 18th century."],
+["When was World War I?", "world war i|world war 1|first world war", "The First World War lasted from 1914 to 1918."],
+["What was the Cold War?", "cold war", "The Cold War was the rivalry between the United States and the Soviet Union from the late 1940s to 1991."],
+["Who landed on the Moon first?", "moon|neil armstrong", "Neil Armstrong became the first person to walk on the Moon on 20 July 1969, during Apollo 11."],
+["When did the internet appear?", "internet|arpanet", "The internet grew out of ARPANET, which sent its first message in 1969."]
+];

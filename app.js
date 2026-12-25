@@ -89,9 +89,10 @@ document.body.insertAdjacentHTML('beforeend', `
             <button id="close-chat" aria-label="Close chat">×</button>
         </div>
         <div id="log" aria-live="polite">
-            <p class="bot">Ask about an event, a person or a year. Try “1465”, “Abai” or “Berlin Wall”.</p>
+            <p class="bot">👋 Hello! I am HistoryBot. Ask me about an event, a person or a year, or choose a question below.</p>
         </div>
-        <input id="msg" placeholder="Type a history question and press Enter" aria-label="History question">
+        <div class="chat-chips"><button type="button">Who was Napoleon?</button><button type="button">Who was Einstein?</button><button type="button">What was the Silk Road?</button><button type="button">Who was Abai?</button><button type="button">1465</button><button type="button">What can you do?</button></div>
+        <div class="chat-row"><input id="msg" placeholder="Type a question" aria-label="History question"><button type="button" id="send">Send</button></div>
     </section>
 `);
 $('#up').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -111,8 +112,23 @@ $('#close-chat').onclick = () => {
 // Compare a question with the local event and biography data.
 function chatbotAnswer(question) {
     const q = question.toLowerCase().trim();
+    // First check the prepared answers: the longest matching keyword wins.
+    const clean = ` ${q.replace(/[^a-z0-9]+/g, ' ').trim()} `;
+    let faqAnswer = '', faqLength = 0;
+    for (const [, keys, answer] of BOT_FAQ) {
+        for (const key of keys.split('|')) {
+            if (key.length > faqLength && clean.includes(` ${key} `)) {
+                faqAnswer = answer;
+                faqLength = key.length;
+            }
+        }
+    }
+    if (faqAnswer) return faqAnswer;
     const yearMatch = q.match(/-?\d{1,4}/);
-    const tokens = q.split(/[^a-zа-яё0-9-]+/).filter(word => word.length > 2);
+    // Compare whole words only and ignore common question words.
+    const stop = new Set('who what when where why how was were the and did does about tell happened happen with from for that this are his her'.split(' '));
+    const words = value => value.toLowerCase().split(/[^a-z0-9]+/).filter(word => word.length > 2).map(word => word.replace(/s$/, ''));
+    const tokens = words(q).filter(word => !stop.has(word) && !stop.has(word + 's'));
     const records = [
         ...EVENTS.map(event => ({
             title: event.title,
@@ -128,12 +144,10 @@ function chatbotAnswer(question) {
     let best = null;
     let bestScore = 0;
     for (const record of records) {
-        const text = record.searchable.toLowerCase();
-        let score = tokens.reduce((sum, token) => {
-            if (!text.includes(token)) return sum;
-            return sum + (token.length > 5 ? 2 : 1);
-        }, 0);
-        if (yearMatch && record.answer.includes(yearMatch[0]))
+        const text = new Set(words(record.searchable));
+        const title = new Set(words(record.title));
+        let score = tokens.reduce((sum, token) => sum + (title.has(token) ? 4 : text.has(token) ? 1 : 0), 0);
+        if (yearMatch && new RegExp(`\\b${yearMatch[0].replace('-', '')}\\b`).test(record.answer))
             score += 6;
         if (q.includes(record.title.toLowerCase()))
             score += 8;
@@ -148,20 +162,21 @@ function chatbotAnswer(question) {
 
     return 'I could not find an exact match in this project database. Try a person, a historical event, a place or a year shown on the Events page.';
 }
-$('#msg').onkeydown = (event) => {
-    if (event.key !== 'Enter' || !event.target.value.trim())
-        return;
+function askBot(question) {
+    if (!question) return;
     const log = $('#log');
-    const question = event.target.value.trim();
     for (const [kind, message] of [['me', question], ['bot', chatbotAnswer(question)]]) {
         const p = document.createElement('p');
         p.className = kind;
         p.textContent = message;
         log.append(p);
     }
-    event.target.value = '';
+    $('#msg').value = '';
     log.scrollTop = log.scrollHeight;
-};
+}
+$('#msg').onkeydown = event => { if (event.key === 'Enter') askBot(event.target.value.trim()); };
+$('#send').onclick = () => askBot($('#msg').value.trim());
+document.querySelectorAll('.chat-chips button').forEach(button => button.onclick = () => askBot(button.textContent));
 // 4. Date helpers used by the Events page and its analysis tool.
 // Convert a year into its century number; negative years are BCE.
 function centuryOf(year) {
